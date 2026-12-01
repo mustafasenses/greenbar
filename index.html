@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>greenbar — ASCII README from a GitHub avatar</title>
   <meta name="description"
-    content="Type a GitHub username and get an ASCII portrait of the avatar, your profile details beside it, and a README.md ready to paste." />
+    content="Type a GitHub username and get a shape-matched ASCII portrait of the avatar, your profile details beside it, and a README ready to drop into your profile." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -71,91 +71,136 @@
       </label>
     </section>
 
-    <p id="status" class="my-3 text-xs h-4 text-[#B9C2AE]" aria-live="polite"></p>
+    <p id="status" class="my-3 text-xs min-h-4 text-[#B9C2AE]" aria-live="polite"></p>
 
-    <div class="grid lg:grid-cols-[240px_1fr] gap-6 items-start">
+    <div class="grid lg:grid-cols-[260px_1fr] gap-6 items-start">
       <aside class="bg-paper rounded-[2px] p-5 space-y-5">
         <h2 data-i18n="settings"
           class="font-display text-[11px] uppercase tracking-[0.28em] text-rule border-b border-rule pb-2"></h2>
 
         <div>
-          <span data-i18n="layout" class="text-xs font-medium block mb-2"></span>
-          <div class="space-y-1.5" role="group">
-            <div class="chip-row">
-              <button class="chip" data-opt="layout" data-val="side" data-i18n="lSide" aria-pressed="true"></button>
-              <button class="chip" data-opt="layout" data-val="stack" data-i18n="lStack" aria-pressed="false"></button>
-            </div>
-            <div class="chip-row">
-              <button class="chip" data-opt="layout" data-val="ascii" data-i18n="lAscii" aria-pressed="false"></button>
-            </div>
+          <span data-i18n="output" class="text-xs font-medium block mb-2"></span>
+          <div class="chip-row" role="group">
+            <button class="chip" data-opt="output" data-val="svg" data-i18n="oSvg" aria-pressed="true"></button>
+            <button class="chip" data-opt="output" data-val="text" data-i18n="oText" aria-pressed="false"></button>
           </div>
-          <span id="layoutHint" class="block text-[11px] text-ink2 mt-1.5"></span>
+          <span id="outputHint" class="hint"></span>
+        </div>
+
+        <div>
+          <span data-i18n="layout" class="text-xs font-medium block mb-2"></span>
+          <div class="chip-row" role="group">
+            <button class="chip" data-opt="layout" data-val="side" data-i18n="lSide" aria-pressed="true"></button>
+            <button class="chip" data-opt="layout" data-val="stack" data-i18n="lStack" aria-pressed="false"></button>
+            <button class="chip" data-opt="layout" data-val="ascii" data-i18n="lAscii" aria-pressed="false"></button>
+          </div>
+          <span id="layoutHint" class="hint"></span>
+        </div>
+
+        <div>
+          <span data-i18n="background" class="text-xs font-medium block mb-2"></span>
+          <div class="chip-row" role="group">
+            <button class="chip" data-opt="bg" data-val="remove" data-i18n="bgRemove" aria-pressed="true"></button>
+            <button class="chip" data-opt="bg" data-val="keep" data-i18n="bgKeep" aria-pressed="false"></button>
+          </div>
+          <div class="chip-row mt-1.5" role="group">
+            <button class="chip" data-opt="frame" data-val="square" data-i18n="fSquare" aria-pressed="true"></button>
+            <button class="chip" data-opt="frame" data-val="circle" data-i18n="fCircle" aria-pressed="false"></button>
+          </div>
+          <span id="bgHint" class="hint"></span>
+        </div>
+
+        <div id="paletteBox">
+          <span data-i18n="palette" class="text-xs font-medium block mb-2"></span>
+          <div class="chip-row" role="group">
+            <button class="chip swatch" data-opt="palette" data-val="neutral" aria-pressed="true"><i style="--sw:#c9d1d9"></i><span data-i18n="pNeutral"></span></button>
+            <button class="chip swatch" data-opt="palette" data-val="green" aria-pressed="false"><i style="--sw:#3fb950"></i><span data-i18n="pGreen"></span></button>
+          </div>
+          <div class="chip-row mt-1.5" role="group">
+            <button class="chip swatch" data-opt="palette" data-val="amber" aria-pressed="false"><i style="--sw:#f0883e"></i><span data-i18n="pAmber"></span></button>
+            <button class="chip swatch" data-opt="palette" data-val="photo" aria-pressed="false"><i class="rainbow"></i><span data-i18n="pPhoto"></span></button>
+          </div>
+          <label class="mt-2 flex items-center gap-2 text-[11px] text-ink2">
+            <input id="cardBg" type="checkbox" class="accent-[#b3372b]" />
+            <span data-i18n="cardBg"></span>
+          </label>
         </div>
 
         <div>
           <span data-i18n="charset" class="text-xs font-medium block mb-2"></span>
-          <div class="space-y-1.5" role="group">
-            <div class="chip-row">
-              <button class="chip" data-opt="style" data-val="classic" data-i18n="sClassic"
-                aria-pressed="false"></button>
-              <button class="chip" data-opt="style" data-val="detailed" data-i18n="sDetailed"
-                aria-pressed="false"></button>
-            </div>
-            <div class="chip-row">
-              <button class="chip" data-opt="style" data-val="letters" data-i18n="sLetters"
-                aria-pressed="false"></button>
-              <button class="chip" data-opt="style" data-val="digits" data-i18n="sDigits" aria-pressed="false"></button>
-              <button class="chip" data-opt="style" data-val="blocks" data-i18n="sBlocks" aria-pressed="true"></button>
-            </div>
-          </div>
-          <span id="styleHint" class="block text-[11px] text-ink2 mt-1.5"></span>
-        </div>
-
-        <div>
-          <span data-i18n="crop" class="text-xs font-medium block mb-2"></span>
           <div class="chip-row" role="group">
-            <button class="chip" data-opt="crop" data-val="auto" data-i18n="cAuto" aria-pressed="true"></button>
-            <button class="chip" data-opt="crop" data-val="circle" data-i18n="cCircle" aria-pressed="false"></button>
-            <button class="chip" data-opt="crop" data-val="square" data-i18n="cSquare" aria-pressed="false"></button>
+            <button class="chip" data-opt="charset" data-val="full" data-i18n="csFull" aria-pressed="true"></button>
+            <button class="chip" data-opt="charset" data-val="symbols" data-i18n="csSymbols" aria-pressed="false"></button>
+            <button class="chip" data-opt="charset" data-val="letters" data-i18n="csLetters" aria-pressed="false"></button>
           </div>
-          <span id="cropHint" class="block text-[11px] text-ink2 mt-1.5"></span>
         </div>
 
-        <label class="block">
-          <span class="text-xs font-medium">
-            <span data-i18n="size"></span>
-            <span id="widthVal" class="text-ribbon">56</span>
-          </span>
-          <input id="width" type="range" min="24" max="66" value="56" class="mt-2" />
-          <span id="widthHint" class="block text-[11px] text-ink2 mt-1"></span>
-        </label>
+        <div class="space-y-3">
+          <label class="block">
+            <span class="slider-label"><span data-i18n="density"></span><output id="colsVal"></output></span>
+            <input id="cols" type="range" />
+            <span id="colsHint" class="hint"></span>
+          </label>
+          <label class="block">
+            <span class="slider-label"><span data-i18n="zoom"></span><output id="zoomVal"></output></span>
+            <input id="zoom" type="range" min="100" max="250" value="100" />
+          </label>
+          <label class="block">
+            <span class="slider-label"><span data-i18n="panY"></span><output id="panYVal"></output></span>
+            <input id="panY" type="range" min="-100" max="100" value="0" />
+          </label>
+        </div>
 
-        <label class="block">
-          <span class="text-xs font-medium">
-            <span data-i18n="contrast"></span>
-            <span id="contrastVal" class="text-ribbon">200</span>
-          </span>
-          <input id="contrast" type="range" min="100" max="300" value="200" class="mt-2" />
-          <span data-i18n="contrastHint" class="block text-[11px] text-ink2 mt-1"></span>
-        </label>
+        <div class="space-y-3 pt-3 border-t border-rule">
+          <div class="flex items-center justify-between">
+            <span data-i18n="tone" class="text-xs font-medium"></span>
+            <button id="resetTone" data-i18n="reset" class="text-[11px] text-ribbon hover:underline"></button>
+          </div>
+          <label class="block">
+            <span class="slider-label"><span data-i18n="brightness"></span><output id="brightVal"></output></span>
+            <input id="bright" type="range" min="-100" max="100" value="0" />
+          </label>
+          <label class="block">
+            <span class="slider-label"><span data-i18n="contrast"></span><output id="contrastVal"></output></span>
+            <input id="contrast" type="range" min="-100" max="100" value="0" />
+          </label>
+          <label class="block">
+            <span class="slider-label"><span data-i18n="detail"></span><output id="detailVal"></output></span>
+            <input id="detail" type="range" min="0" max="100" value="55" />
+            <span data-i18n="detailHint" class="hint"></span>
+          </label>
+          <label class="block">
+            <span class="slider-label"><span data-i18n="sharpness"></span><output id="sharpVal"></output></span>
+            <input id="sharp" type="range" min="0" max="100" value="25" />
+            <span data-i18n="sharpHint" class="hint"></span>
+          </label>
+        </div>
       </aside>
 
-      <main class="space-y-6">
+      <main class="preview-col space-y-4 min-w-0">
         <section>
           <div class="flex items-stretch rounded-[2px] overflow-hidden shadow-2xl">
             <div class="sprockets" aria-hidden="true"></div>
             <div class="flex-1 min-w-0 bg-paper">
-              <div class="px-4 py-2 border-b border-rule flex items-center justify-between gap-2">
-                <span data-i18n="preview" class="font-display text-[10px] uppercase tracking-[0.28em] text-rule"></span>
+              <div class="px-4 py-2 border-b border-rule flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span data-i18n="preview" class="font-display text-[10px] uppercase tracking-[0.28em] text-rule"></span>
+                  <div class="flex gap-1" role="group">
+                    <button class="chip chip-sm" data-opt="theme" data-val="dark" data-i18n="tDark" aria-pressed="true"></button>
+                    <button class="chip chip-sm" data-opt="theme" data-val="light" data-i18n="tLight" aria-pressed="false"></button>
+                  </div>
+                </div>
                 <div class="flex gap-2">
                   <button id="copyBtn" data-i18n="copy"
                     class="px-3 py-1.5 bg-ink text-paper text-[11px] font-display uppercase tracking-wider rounded-[2px] hover:bg-[#333a2e] transition-colors"></button>
-                  <button id="dlBtn" data-i18n="download"
+                  <button id="dlBtn"
                     class="px-3 py-1.5 border border-ink text-ink text-[11px] font-display uppercase tracking-wider rounded-[2px] hover:bg-ink hover:text-paper transition-colors"></button>
                 </div>
               </div>
 
               <div id="ghCard" class="gh gh-dark">
+                <div id="ghBusy" class="gh-busy hidden" aria-hidden="true"></div>
+                <img id="ghImg" class="gh-img hidden" alt="" />
                 <pre id="ghCode" class="gh-code"></pre>
                 <div id="ghFoot" class="gh-md"></div>
               </div>
@@ -163,6 +208,12 @@
             <div class="sprockets" aria-hidden="true"></div>
           </div>
           <p id="previewNote" class="text-[11px] mt-2 text-[#8E9884]"></p>
+          <p id="svgLinks" class="text-[11px] mt-1 text-[#8E9884] hidden">
+            <span data-i18n="singleFiles"></span>
+            <button id="dlDark" class="footlink">greenbar-dark.svg</button> ·
+            <button id="dlLight" class="footlink">greenbar-light.svg</button>
+          </p>
+          <p id="footnote" class="text-[11px] mt-2 leading-relaxed text-[#8E9884]"></p>
         </section>
 
         <section id="detailsCard" class="bg-paper rounded-[2px] overflow-hidden hidden">
@@ -184,8 +235,6 @@
             <div id="fieldList" class="space-y-1.5"></div>
           </div>
         </section>
-
-        <p data-i18n="footnote" class="text-[11px] leading-relaxed text-[#8E9884]"></p>
       </main>
     </div>
 
@@ -196,6 +245,8 @@
         <a id="ghProfile" class="footlink" target="_blank" rel="noopener"></a>
         <span data-i18n="inspiredBy"></span>
         <a href="https://github.com/Andrew6rant/Andrew6rant" class="footlink" target="_blank" rel="noopener">Andrew6rant/Andrew6rant</a>
+        <span data-i18n="technique"></span>
+        <a href="https://alexharri.com/blog/ascii-rendering" class="footlink" target="_blank" rel="noopener">Alex Harri</a>
       </p>
       <a id="ghRepoFoot" class="footlink" data-i18n="source" target="_blank" rel="noopener"></a>
     </footer>

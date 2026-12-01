@@ -64,3 +64,24 @@ export function fencedBody(md) {
 export function afterFence(md) {
   return md.replace(/^```\n[\s\S]*?\n```\n?/, '');
 }
+
+/** File names the SVG README points at; the zip ships them under these. */
+export const SVG_FILES = { dark: 'greenbar-dark.svg', light: 'greenbar-light.svg' };
+
+/**
+ * README for the SVG card. GitHub swaps the <picture> source with the
+ * viewer's theme, so each side gets the variant tuned for it. Links cannot be
+ * clicked inside an image, so they follow as a plain Markdown line.
+ */
+export function buildSvgReadme(p, layout, rows = [], withLinks = true) {
+  const alt = String(p.name || p.login || 'ASCII portrait').replace(/"/g, '&quot;');
+  const pic = [
+    '<picture>',
+    `  <source media="(prefers-color-scheme: dark)" srcset="./${SVG_FILES.dark}">`,
+    `  <source media="(prefers-color-scheme: light)" srcset="./${SVG_FILES.light}">`,
+    `  <img alt="${alt}" src="./${SVG_FILES.dark}">`,
+    '</picture>',
+  ].join('\n');
+  if (layout === 'ascii' || !withLinks) return pic + '\n';
+  return [pic, '', linkLine(p, rows), ''].join('\n');
+}
