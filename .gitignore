@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.local
 .claude
+lab-assets/
+lab.html
+lab-old/
